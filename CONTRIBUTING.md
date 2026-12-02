@@ -34,15 +34,19 @@ addon shows up without a commit. A new major version of Storybook goes in `SUPPO
 
 ## Releasing
 
-Releases are published to npm by `.github/workflows/publish.yml` when a GitHub release is published,
-through npm's trusted publishing (no token; provenance attached).
+Releases are staged on npm by `.github/workflows/publish.yml` when a GitHub release is published,
+through npm's trusted publishing (no token; provenance attached), and go live once a maintainer
+approves them with 2FA.
 
 1. Bump the version without tagging: `npm version 1.1.0 --no-git-tag-version`.
 2. Move the Unreleased entries in `CHANGELOG.md` under the new version, and update the links at the
    bottom.
 3. Commit and push to `main`, and wait for the Test workflow to pass.
 4. Publish a release with the tag `v1.1.0`, for example `gh release create v1.1.0 --notes-file <notes>`.
-   The workflow runs the tests again, checks the tag matches `package.json`, and publishes.
+   The workflow runs the tests again, checks the tag matches `package.json`, and stages the version
+   (`npm stage publish`).
+5. Approve the staged version on npmjs.com, or with `npm stage list` and `npm stage approve <id>`.
+   Until then it is not installable.
 
 ### First release only
 
@@ -50,5 +54,6 @@ Trusted publishing is set up on the package's page on npmjs.com, so the package 
 
 1. `npm login`, then `npm publish --access public` from a clean checkout of the release commit.
 2. On npmjs.com, the package's Settings, Trusted Publisher: GitHub Actions, owner `bomberstudios`,
-   repository `storybook-shot`, workflow `publish.yml`. It must see its first publish within two days.
+   repository `storybook-shot`, workflow `publish.yml`, no environment. Leave "Allow npm publish"
+   unchecked: the workflow only stages. It must see its first publish within two days.
 3. From then on, releases go through the workflow. Provenance needs the repository to be public.
