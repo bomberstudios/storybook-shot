@@ -1,6 +1,6 @@
 {
   "name": "storybook-shot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Storybook addon: a toolbar button that copies the current story's canvas to the clipboard as a PNG, without Storybook's chrome.",
   "keywords": [
     "storybook-addon",

@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
+### Changed
+
+- README: an introduction saying what the addon is for, and title-case headings.
+- Catalog icon: Phosphor's camera, thin weight, on orange.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added
@@ -19,5 +26,6 @@ All notable changes to this project are documented here. The format follows
 - Support for Storybook 8, 9, 10 and 11, with any framework.
 - End-to-end tests against every supported Storybook version.
 
-[Unreleased]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/bomberstudios/storybook-shot/releases/tag/v1.0.0
