@@ -13,11 +13,11 @@ none of Storybook's own interface in it: just what the story draws.
 Works with Storybook 8, 9, 10 and 11, with any framework (it reads the rendered DOM, not your
 components).
 
-![The camera button in Storybook's toolbar, next to a story showing a profile card](https://raw.githubusercontent.com/bomberstudios/storybook-shot/main/docs/toolbar.png)
+![The camera button in Storybook's toolbar, next to a story showing a profile card](docs/toolbar.png)
 
 One click puts this on the clipboard, at 2x, ready to paste into a doc, a chat or a design tool:
 
-![The PNG it copies: the profile card alone, cropped with its shadow](https://raw.githubusercontent.com/bomberstudios/storybook-shot/main/docs/result.png)
+![The PNG it copies: the profile card alone, cropped with its shadow](docs/result.png)
 
 ## Install
 
