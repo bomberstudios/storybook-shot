@@ -1,15 +1,26 @@
 {
   "name": "storybook-shot",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Storybook addon: a toolbar button that copies the current story's canvas to the clipboard as a PNG, without Storybook's chrome.",
   "keywords": [
     "storybook-addon",
-    "storybook",
+    "debug",
     "screenshot",
     "png",
-    "clipboard"
+    "clipboard",
+    "export",
+    "image"
   ],
   "license": "MIT",
+  "author": "Ale Muñoz (https://github.com/bomberstudios)",
+  "homepage": "https://github.com/bomberstudios/storybook-shot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bomberstudios/storybook-shot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bomberstudios/storybook-shot/issues"
+  },
   "type": "module",
   "exports": {
     "./manager": "./src/manager.js",
@@ -21,25 +32,33 @@
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
   "dependencies": {
     "modern-screenshot": "^4.7.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
   },
   "peerDependencies": {
     "storybook": ">=8.0.0"
   },
   "storybook": {
     "displayName": "Shot",
+    "icon": "https://raw.githubusercontent.com/bomberstudios/storybook-shot/main/docs/icon.png",
     "supportedFrameworks": [
       "react",
       "vue",
       "angular",
       "web-components",
-      "svelte",
-      "preact",
+      "ember",
       "html",
-      "solid",
-      "qwik",
-      "ember"
+      "svelte",
+      "preact"
+    ],
+    "unsupportedFrameworks": [
+      "react-native"
     ]
   }
 }

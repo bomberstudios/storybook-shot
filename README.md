@@ -1,5 +1,8 @@
 # storybook-shot
 
+[![npm](https://img.shields.io/npm/v/storybook-shot)](https://www.npmjs.com/package/storybook-shot)
+[![Test](https://github.com/bomberstudios/storybook-shot/actions/workflows/test.yml/badge.svg)](https://github.com/bomberstudios/storybook-shot/actions/workflows/test.yml)
+
 A Storybook toolbar button that copies the current story's canvas to the clipboard as a PNG, with
 none of Storybook's own interface in it: just what the story draws.
 
@@ -9,6 +12,12 @@ none of Storybook's own interface in it: just what the story draws.
 
 Works with Storybook 8, 9, 10 and 11, with any framework (it reads the rendered DOM, not your
 components).
+
+![The camera button in Storybook's toolbar, next to a story showing a profile card](https://raw.githubusercontent.com/bomberstudios/storybook-shot/main/docs/toolbar.png)
+
+One click puts this on the clipboard, at 2x, ready to paste into a doc, a chat or a design tool:
+
+![The PNG it copies: the profile card alone, cropped with its shadow](https://raw.githubusercontent.com/bomberstudios/storybook-shot/main/docs/result.png)
 
 ## Install
 
@@ -68,7 +77,7 @@ export const Card = {
   globals the manager publishes (`__REACT__`, `__STORYBOOK_API__`, `__STORYBOOK_COMPONENTS__`,
   `__STORYBOOK_ICONS__`). Their names are the same in 8 to 11, while the import paths changed
   between versions, so one file serves them all. From 10 the button is `Button` with its own
-  tooltip; on 8 and 9 it is `IconButton` with a `title`.
+  tooltip; on 8 and 9 it is `IconButton` with a `title` (11 removed `IconButton`).
 - **No build step.** Storybook bundles an addon's manager entry itself, so the package ships plain
   ES modules.
 - **Rendering** is [modern-screenshot](https://github.com/qq15725/modern-screenshot) (MIT): the
@@ -85,17 +94,10 @@ export const Card = {
 - Crop bounds come from the root's direct children (and their single-child wrappers' shadows):
   content that overflows its parent without being in its box can fall outside.
 
-## Files
+## Contributing
 
-- `src/manager.js`: registers the toolbar button.
-- `src/capture.js`: finds what the story draws, renders it, crops it, writes the clipboard.
-- `manager.js`: entry for Storybook versions that resolve an addon's manager by path.
-
-## Tested
-
-A real click on the toolbar button, with the system clipboard checked afterwards, on Storybook
-8.6.19, 9.1.21, 10.6.10 and 11.0.1 (html-vite), and on a React + Vite Storybook 10.6.3, in Chrome;
-Firefox and Safari checked by hand.
+How the tests work and how releases are made: [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
