@@ -1,0 +1,98 @@
+# storybook-shot
+
+A Storybook toolbar button that copies the current story's canvas to the clipboard as a PNG, with
+none of Storybook's own interface in it: just what the story draws.
+
+- **Click**: copy the PNG to the clipboard.
+- **Alt/Option-click**: download it instead.
+- **Shift-click**: leave the page background out (transparent PNG).
+
+Works with Storybook 8, 9, 10 and 11, with any framework (it reads the rendered DOM, not your
+components).
+
+## Install
+
+```sh
+npm install --save-dev storybook-shot
+# or, from a local checkout:
+npm install --save-dev /path/to/storybook-shot
+```
+
+Then add it to `.storybook/main.(js|ts)`:
+
+```js
+export default {
+  addons: ["storybook-shot"],
+};
+```
+
+Restart Storybook: the manager (the UI around the canvas) is only rebuilt at startup.
+
+## What ends up in the image
+
+- The story's content, cropped tight, plus a margin (16px; none for `layout: "fullscreen"`), or
+  further where a box-shadow reaches further, so shadows are not cut off.
+- Anything the story portalled into `<body>` (dialogs, popovers, toasts), at the position it has on
+  screen. A modal comes with its overlay.
+- The page background (the `backgrounds` addon's colour, or the preview's), unless Shift is held.
+- Web fonts the preview loaded.
+- At least 2x: the screen's pixel ratio, or 2 if that is lower.
+
+Storybook's loaders, error screens and highlight layers are left out. The button only shows on story
+pages, not on Docs pages.
+
+## Per-story options
+
+Under the `shot` parameter, on a story, a component's default export, or globally in `preview`:
+
+```js
+export const Card = {
+  parameters: {
+    shot: {
+      margin: 24,         // CSS px around the content (default 16, 0 for fullscreen)
+      scale: 3,           // pixel density (default: the screen's, at least 2)
+      transparent: true,  // always leave the background out
+      disable: true,      // hide the button for this story
+    },
+  },
+};
+```
+
+## How it works
+
+- **Only in the manager.** The button runs in Storybook's manager and reads the preview iframe's
+  document directly, so the clipboard write happens inside the click (which browsers require). The
+  preview must be same-origin with the manager: true for `storybook dev` and a static build, not
+  for a composed Storybook (refs) served from another origin.
+- **No Storybook imports.** React, the manager API, the components and the icons are read from the
+  globals the manager publishes (`__REACT__`, `__STORYBOOK_API__`, `__STORYBOOK_COMPONENTS__`,
+  `__STORYBOOK_ICONS__`). Their names are the same in 8 to 11, while the import paths changed
+  between versions, so one file serves them all. From 10 the button is `Button` with its own
+  tooltip; on 8 and 9 it is `IconButton` with a `title`.
+- **No build step.** Storybook bundles an addon's manager entry itself, so the package ships plain
+  ES modules.
+- **Rendering** is [modern-screenshot](https://github.com/qq15725/modern-screenshot) (MIT): the
+  preview's `<html>` is cloned into an SVG `foreignObject` and drawn on a canvas, then cropped.
+
+## Limits
+
+- It is a re-render of the DOM, not a screenshot of pixels: what the browser cannot serialise
+  (cross-origin images without CORS, cross-origin iframes, some `<video>`) comes out blank.
+  Canvases are copied as they are.
+- Clipboard images need a secure context (`localhost` or https) and a browser that takes a promise in
+  `ClipboardItem` (Chrome, Edge, Safari and Firefox). Where the copy is refused, Alt-click
+  downloads the PNG instead.
+- Crop bounds come from the root's direct children (and their single-child wrappers' shadows):
+  content that overflows its parent without being in its box can fall outside.
+
+## Files
+
+- `src/manager.js`: registers the toolbar button.
+- `src/capture.js`: finds what the story draws, renders it, crops it, writes the clipboard.
+- `manager.js`: entry for Storybook versions that resolve an addon's manager by path.
+
+## Tested
+
+A real click on the toolbar button, with the system clipboard checked afterwards, on Storybook
+8.6.19, 9.1.21, 10.6.10 and 11.0.1 (html-vite), and on a React + Vite Storybook 10.6.3, in Chrome;
+Firefox and Safari checked by hand.
