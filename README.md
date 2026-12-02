@@ -96,3 +96,7 @@ export const Card = {
 A real click on the toolbar button, with the system clipboard checked afterwards, on Storybook
 8.6.19, 9.1.21, 10.6.10 and 11.0.1 (html-vite), and on a React + Vite Storybook 10.6.3, in Chrome;
 Firefox and Safari checked by hand.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

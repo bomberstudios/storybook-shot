@@ -2,13 +2,25 @@
   "name": "storybook-shot",
   "version": "0.1.0",
   "description": "Storybook addon: a toolbar button that copies the current story's canvas to the clipboard as a PNG, without Storybook's chrome.",
-  "keywords": ["storybook-addon", "storybook", "screenshot", "png", "clipboard"],
+  "keywords": [
+    "storybook-addon",
+    "storybook",
+    "screenshot",
+    "png",
+    "clipboard"
+  ],
+  "license": "MIT",
   "type": "module",
   "exports": {
     "./manager": "./src/manager.js",
     "./package.json": "./package.json"
   },
-  "files": ["src", "manager.js", "README.md"],
+  "files": [
+    "src",
+    "manager.js",
+    "README.md",
+    "LICENSE"
+  ],
   "dependencies": {
     "modern-screenshot": "^4.7.0"
   },
@@ -17,6 +29,17 @@
   },
   "storybook": {
     "displayName": "Shot",
-    "supportedFrameworks": ["react", "vue", "angular", "web-components", "svelte", "preact", "html", "solid", "qwik", "ember"]
+    "supportedFrameworks": [
+      "react",
+      "vue",
+      "angular",
+      "web-components",
+      "svelte",
+      "preact",
+      "html",
+      "solid",
+      "qwik",
+      "ember"
+    ]
   }
 }
