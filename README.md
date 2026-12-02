@@ -1,9 +1,13 @@
-# storybook-shot
+# Storybook Shot
 
 [![npm](https://img.shields.io/npm/v/storybook-shot)](https://www.npmjs.com/package/storybook-shot)
 [![Test](https://github.com/bomberstudios/storybook-shot/actions/workflows/test.yml/badge.svg)](https://github.com/bomberstudios/storybook-shot/actions/workflows/test.yml)
 
-A Storybook toolbar button that copies the current story's canvas to the clipboard as a PNG, with
+I don't know about you, but I spend an unreasonable amount of time inside Storybook tweaking components and screens. And when I need to share an ongoing experiment with someone, nothing beats a good old screenshot pasted in Slack.
+
+I could use a screen shooting tool, but Storybook's toolbar is *right there*, so I thought it would be nice to have a one-click way to copy what I'm seeing to the clipboard.
+
+Thus: Storybook Shot, a Storybook toolbar button that copies the current story's canvas to the clipboard as a PNG, with
 none of Storybook's own interface in it: just what the story draws.
 
 - **Click**: copy the PNG to the clipboard.
@@ -37,7 +41,7 @@ export default {
 
 Restart Storybook: the manager (the UI around the canvas) is only rebuilt at startup.
 
-## What ends up in the image
+## What Ends up in the Image
 
 - The story's content, cropped tight, plus a margin (16px; none for `layout: "fullscreen"`), or
   further where a box-shadow reaches further, so shadows are not cut off.
@@ -50,7 +54,7 @@ Restart Storybook: the manager (the UI around the canvas) is only rebuilt at sta
 Storybook's loaders, error screens and highlight layers are left out. The button only shows on story
 pages, not on Docs pages.
 
-## Per-story options
+## Per-Story Options
 
 Under the `shot` parameter, on a story, a component's default export, or globally in `preview`:
 
@@ -67,7 +71,7 @@ export const Card = {
 };
 ```
 
-## How it works
+## How It Works
 
 - **Only in the manager.** The button runs in Storybook's manager and reads the preview iframe's
   document directly, so the clipboard write happens inside the click (which browsers require). The
