@@ -41,8 +41,8 @@ approves them with 2FA.
 1. Move the Unreleased entries in `CHANGELOG.md` under the new version, and update the links at the
    bottom. Commit and push to `main`, and wait for the Test workflow to pass.
 2. Bump the version, which commits and tags it: `npm version 1.1.0`.
-3. Push the commit and the tag: `git push --follow-tags`. The workflow runs the tests again, checks
-   the tag matches `package.json`, and stages the version (`npm stage publish`).
+3. Push the commit and the tag: `git push --follow-tags`. The workflow waits for the Test run on
+   that commit, checks the tag matches `package.json`, and stages the version (`npm stage publish`).
 4. Optionally publish a GitHub release for the tag, for the notes: `gh release create v1.1.0 --notes-file <notes>`.
 5. Approve the staged version on npmjs.com, or with `npm stage list` and `npm stage approve <id>`.
    Until then it is not installable.

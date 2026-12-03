@@ -1,24 +1,39 @@
 name: Publish
 
-# Pushing a tag vX.Y.Z (matching package.json) runs the tests and stages the
-# version on npm through trusted publishing: no npm token, provenance attached automatically. A staged
-# version goes live only once approved on npmjs.com (or `npm stage approve <id>`) with 2FA.
+# Pushing a tag vX.Y.Z (matching package.json) waits for the Test run on that commit (from the push to
+# main) to pass, then stages the version on npm through trusted publishing: no npm token, provenance
+# attached automatically. A staged version goes live only once approved on npmjs.com (or
+# `npm stage approve <id>`) with 2FA.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: read
+  actions: read
   id-token: write
 
 jobs:
-  test:
-    uses: ./.github/workflows/test.yml
-
   publish:
-    needs: test
     runs-on: ubuntu-latest
     steps:
+      # Tests already run on the push to main; wait for that run instead of repeating it.
+      - name: Wait for the tests on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for _ in $(seq 30); do
+            id=$(gh run list --workflow test.yml --event push --commit "$GITHUB_SHA" --limit 1 \
+              --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$id" ] && break
+            sleep 10
+          done
+          if [ -z "$id" ]; then
+            echo "No Test run found for $GITHUB_SHA: push the commit to main before tagging it"
+            exit 1
+          fi
+          gh run watch "$id" --exit-status
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
