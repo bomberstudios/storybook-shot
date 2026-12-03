@@ -1,11 +1,11 @@
 name: Publish
 
-# Publishing a GitHub release (tag vX.Y.Z, matching package.json) runs the tests and stages the
+# Pushing a tag vX.Y.Z (matching package.json) runs the tests and stages the
 # version on npm through trusted publishing: no npm token, provenance attached automatically. A staged
 # version goes live only once approved on npmjs.com (or `npm stage approve <id>`) with 2FA.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
