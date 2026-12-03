@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-03
+
+### Changed
+
+- README: image URLs are absolute, so the pictures render on the Storybook addon catalog.
+- Releases are staged on npm when a `v*` tag is pushed, instead of when a GitHub release is
+  published.
+
 ## [1.0.1] - 2026-12-02
 
 ### Changed
@@ -26,6 +34,7 @@ All notable changes to this project are documented here. The format follows
 - Support for Storybook 8, 9, 10 and 11, with any framework.
 - End-to-end tests against every supported Storybook version.
 
-[Unreleased]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/bomberstudios/storybook-shot/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/bomberstudios/storybook-shot/releases/tag/v1.0.0
