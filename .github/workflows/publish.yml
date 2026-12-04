@@ -3,7 +3,7 @@ name: Publish
 # Pushing a tag vX.Y.Z (matching package.json) waits for the Test run on that commit (from the push to
 # main) to pass, then stages the version on npm through trusted publishing: no npm token, provenance
 # attached automatically. A staged version goes live only once approved on npmjs.com (or
-# `npm stage approve <id>`) with 2FA.
+# `npm stage approve <id>`) with 2FA. A GitHub release with the changelog notes is created after staging.
 on:
   push:
     tags: ['v*']
@@ -50,3 +50,18 @@ jobs:
           fi
       - run: npm ci
       - run: npm stage publish --access public
+
+  # The GitHub release, with the tag's changelog section as its notes. Only once the version is staged.
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release.mjs notes "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md

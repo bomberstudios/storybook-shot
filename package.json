@@ -33,7 +33,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node test/run.mjs"
+    "test": "node test/run.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "modern-screenshot": "^4.7.0"
